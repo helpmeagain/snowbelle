@@ -1,5 +1,7 @@
 {
-  flake.modules.homeManager.base = { pkgs, ... }: {
-    dotfiles.packages = [ pkgs.protonup-qt ];
+  flake.modules.homeManager.games = { pkgs, ... }: {
+    dotfiles.packages = with pkgs; [
+      protonup-qt
+    ];
   };
 }

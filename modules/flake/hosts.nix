@@ -33,6 +33,15 @@
             default = true;
           };
 
+          aspects = lib.mkOption {
+            description = ''
+              Aspectos extras a aplicar neste host (nomes declarados em
+              flake.modules.<classe>), além de base, desktop e host/<nome>.
+            '';
+            type = lib.types.listOf lib.types.str;
+            default = [ ];
+          };
+
         };
       }
     );

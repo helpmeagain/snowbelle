@@ -1,5 +1,7 @@
 {
-  flake.modules.homeManager.base = { pkgs, ... }: {
-    dotfiles.packages = [ pkgs.discord ];
+  flake.modules.homeManager.games = { pkgs, ... }: {
+    dotfiles.packages = with pkgs; [
+      discord
+    ];
   };
 }

@@ -2,6 +2,9 @@
   # A máquina inteira num arquivo: o registro dela...
   hosts.thinkpad = {
     desktop = "plasma";
+    aspects = [
+      "cybersec"
+    ];
   };
 
   # ...e o que ela tem de sistema.
@@ -64,12 +67,7 @@
 
       environment.systemPackages = [
         pkgs.distrobox
-        pkgs.proton-vpn
-        pkgs.genymotion
-        pkgs.android-tools
-        pkgs.apktool
-        pkgs.dex2jar
-        pkgs.burpsuite
+
       ];
 
       fileSystems."/mnt/shared" = {
@@ -125,8 +123,6 @@
     {
       dotfiles.excludePackages = with pkgs; [
         qbittorrent
-        discord
-        protonup-qt
       ];
     };
 }

@@ -2,6 +2,9 @@
   # A máquina inteira num arquivo: o registro dela...
   hosts.chococat = {
     desktop = "plasma";
+    aspects = [
+      "games"
+    ];
   };
 
   # ...e o que ela tem de sistema.
@@ -88,10 +91,6 @@
       services.xserver.xkb = {
         layout = "br";
         variant = "";
-      };
-
-      programs.steam = {
-        enable = true;
       };
 
       environment.systemPackages = with pkgs; [

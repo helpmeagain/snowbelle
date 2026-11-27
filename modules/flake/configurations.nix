@@ -34,7 +34,8 @@ let
           modules.nixos.base
         ]
         ++ pick "nixos" (desktopOf name host)
-        ++ pick "nixos" "host/${name}";
+        ++ pick "nixos" "host/${name}"
+        ++ lib.concatMap (a: pick "nixos" a) host.aspects;
       }
     );
 
@@ -52,7 +53,8 @@ let
           }
         ]
         ++ pick "homeManager" (desktopOf name host)
-        ++ pick "homeManager" "host/${name}";
+        ++ pick "homeManager" "host/${name}"
+        ++ lib.concatMap (a: pick "homeManager" a) host.aspects;
       }
     );
 

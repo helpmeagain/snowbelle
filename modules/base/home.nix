@@ -41,15 +41,6 @@
             wl-clipboard
             yt-dlp
             qbittorrent
-
-            # Cryptography
-            veracrypt
-            cryptomator
-            kdePackages.kleopatra
-
-            # Auth
-            bitwarden-desktop
-            ente-auth
           ])
           ++ (with pkgs.unstable; [
           ]);
