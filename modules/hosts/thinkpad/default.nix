@@ -1,7 +1,7 @@
 {
   # A máquina inteira num arquivo: o registro dela...
   hosts.thinkpad = {
-    desktop = "gnome";
+    desktop = "plasma";
   };
 
   # ...e o que ela tem de sistema.
@@ -65,6 +65,11 @@
       environment.systemPackages = [
         pkgs.distrobox
         pkgs.proton-vpn
+        pkgs.genymotion
+        pkgs.android-tools
+        pkgs.apktool
+        pkgs.dex2jar
+        pkgs.burpsuite
       ];
 
       fileSystems."/mnt/shared" = {
@@ -78,6 +83,21 @@
           "x-systemd.device-timeout=5s"
           "x-gvfs-show"
         ];
+      };
+
+      hardware.graphics = {
+        enable = true;
+        extraPackages = with pkgs; [
+          intel-media-driver # Driver de mídia (iHD)
+          vpl-gpu-rt # Runtime oneVPL para QSV (útil para a NPU/iGPU)
+          vulkan-loader
+          vulkan-tools
+        ];
+      };
+
+      services.ollama = {
+        enable = true;
+        package = pkgs.ollama-vulkan;
       };
 
       # This option defines the first version of NixOS you have installed on this particular machine,

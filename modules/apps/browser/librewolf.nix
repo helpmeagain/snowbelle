@@ -159,6 +159,10 @@
                         name = "Youtube";
                         url = "https://youtube.com/";
                       }
+                      {
+                        name = "Drive";
+                        url = "https://drive.google.com/drive/my-drive";
+                      }
                     ];
                   }
                   {
@@ -183,6 +187,10 @@
                       {
                         name = "Twitch";
                         url = "https://www.twitch.tv/";
+                      }
+                      {
+                        name = "Spotify";
+                        url = "https://open.spotify.com/";
                       }
                     ];
                   }

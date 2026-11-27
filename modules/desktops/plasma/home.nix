@@ -165,6 +165,7 @@
       home.packages = with pkgs; [
         bibata-cursors
         kdePackages.krohnkite
+        kdePackages.kcalc
       ];
 
       programs.firefox.nativeMessagingHosts = [ pkgs.kdePackages.plasma-browser-integration ];

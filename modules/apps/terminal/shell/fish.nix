@@ -11,19 +11,36 @@
       programs.fish = {
         enable = lib.mkDefault true;
         shellAbbrs = {
+          # Nix/snowbelle
+          nix-gc = "sudo nix-collect-garbage -d";
           nix-switch = "sudo nixos-rebuild switch --flake $HOME/Projetos/Repositórios/snowbelle/";
           hm-switch = "home-manager switch --flake $HOME/Projetos/Repositórios/snowbelle";
           fl-update = "nix flake update --flake $HOME/Projetos/Repositórios/snowbelle";
-          nix-py = "nix flake init -t $HOME/.dotfiles#python";
-          nix-js = "nix flake init -t $HOME/.dotfiles#node";
-          ex1 = "python vulnerable_cli.py collect --name 'diagnostico.zip logs; whoami #'";
-          exc1 = "python secure_cli.py collect --name 'diag.tar.gz logs; whoami #'";
-          ex2 = "python vulnerable_cli.py filter --expr '__import__(\"os\").system(\"whoami\")'";
-          exc2 = "python secure_cli.py filter --expr '__import__(\"os\").system(\"whoami\")'";
 
+          # Utils
+          debian = "distrobox enter debian";
         };
+
+        functions.mkcd = {
+          description = "Create directory and enter it";
+          body = ''
+            mkdir -p "$argv[1]" && cd "$argv[1]"
+          '';
+        };
+
         interactiveShellInit = ''
           set -g fish_greeting
+
+          function toggle-autosuggestion
+            if test "$fish_autosuggestion_enabled" = 0
+              set -g fish_autosuggestion_enabled 1
+              commandline -f kill-whole-line yank repaint
+            else
+              set -g fish_autosuggestion_enabled 0
+              commandline -f suppress-autosuggestion repaint
+            end
+          end
+          bind \x1c toggle-autosuggestion
 
           if not set -q TMUX; and status is-interactive; and type -q tmux
             if test -n "$VSCODE_INJECTION"; or test "$TERM_PROGRAM" = vscode
