@@ -25,13 +25,6 @@
           PasswordManagerEnabled = false;
           TranslateEnabled = false;
 
-          DNSOverHTTPS = {
-            Enabled = true;
-            ProviderURL = "https://dns.quad9.net/dns-query";
-            Locked = true;
-            Fallback = false;
-          };
-
           SearchEngines = {
             Default = "DuckDuckGo";
             Add = [
@@ -239,6 +232,10 @@
             "browser.ai.control.sidebarChatbot" = "blocked";
             "browser.ai.control.smartWindow" = "blocked";
             "extensions.ml.enabled" = false;
+
+            # Tradução
+            "browser.translations.automaticallyPopup" = false;
+            "browser.translations.neverTranslateLanguages" = "en"; # nunca oferece traduzir inglês
 
             # Inicialização
             "browser.newtabpage.enabled" = false;
