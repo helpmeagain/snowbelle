@@ -1,8 +1,14 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.hyprland =
-    { lib, pkgs, ... }:
+    {
+      lib,
+      pkgs,
+      ...
+    }:
 
     {
+      imports = [ inputs.self.modules.homeManager.nemo ];
       xdg.configFile."hypr" = {
         source = ./conf;
         recursive = true;
@@ -11,14 +17,14 @@
       home.packages = with pkgs; [
         loupe
         papers
-        kdePackages.breeze-icons
+        yaru-theme
         bibata-cursors
         adw-gtk3
       ];
 
-      dconf.settings."org/gnome/desktop/interface".icon-theme = "breeze-dark";
+      dconf.settings."org/gnome/desktop/interface".icon-theme = "Yaru-purple-dark";
       home.activation.kdeIconTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-        run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kdeglobals --group Icons --key Theme breeze-dark
+        run ${pkgs.kdePackages.kconfig}/bin/kwriteconfig6 --file kdeglobals --group Icons --key Theme Yaru-purple-dark
       '';
 
       xdg.mimeApps = {
@@ -42,25 +48,9 @@
             "image/vnd.djvu"
           ] (_: "org.gnome.Papers.desktop")
           // {
-            "inode/directory" = "thunar.desktop";
+            "inode/directory" = "nemo.desktop";
           };
       };
-
-      xdg.configFile."Thunar/uca.xml".text = ''
-        <?xml version="1.0" encoding="UTF-8"?>
-        <actions>
-          <action>
-            <icon>utilities-terminal</icon>
-            <name>Abrir terminal aqui</name>
-            <unique-id>ghostty-here</unique-id>
-            <command>ghostty --working-directory=%f</command>
-            <description>Abre o Ghostty nesta pasta</description>
-            <patterns>*</patterns>
-            <startup-notify/>
-            <directories/>
-          </action>
-        </actions>
-      '';
 
       xdg.dataFile =
         lib.genAttrs
@@ -71,5 +61,12 @@
           (_: {
             text = "[Desktop Entry]\nType=Application\nName=System Settings\nHidden=true\n";
           });
+
+      xdg.configFile."noctalia/control-center.toml".text = ''
+        [widget.control-center]
+        custom_image = "${pkgs.nixos-icons}/share/icons/hicolor/128x128/apps/nix-snowflake.png"
+        custom_image_colorize = true
+        scale = 1.10
+      '';
     };
 }

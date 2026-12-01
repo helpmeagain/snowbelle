@@ -12,16 +12,9 @@
       services.upower.enable = true;
       services.power-profiles-daemon.enable = true;
 
-      programs.thunar = {
-        enable = true;
-        plugins = with pkgs; [
-          thunar-archive-plugin
-          thunar-volman
-        ];
-      };
-      programs.xfconf.enable = true;
+      programs.dconf.enable = true;
+      services.udisks2.enable = true;
       services.gvfs.enable = true;
-      services.tumbler.enable = true;
 
       qt = {
         enable = true;
@@ -29,9 +22,18 @@
         style = "breeze";
       };
 
-      services.greetd = {
+      services.displayManager.noctalia-greeter = {
         enable = true;
-        settings.default_session.command = "${pkgs.tuigreet}/bin/tuigreet --time --remember --remember-session --cmd start-hyprland";
+        settings = {
+          cursor.size = 24;
+          keyboard.layout = "br";
+          appearance.hide_logo = true;
+          appearance.scheme = "Tokyo-Night";
+        };
+        cursorTheme = {
+          package = pkgs.bibata-cursors;
+          name = "Bibata-Modern-Classic";
+        };
       };
     };
 }

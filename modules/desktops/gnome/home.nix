@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.gnome =
     {
@@ -37,6 +38,7 @@
     in
 
     {
+      imports = [ inputs.self.modules.homeManager.nemo ];
       home.packages = myExtensions ++ [
         pkgs.yaru-theme
         pkgs.bibata-cursors

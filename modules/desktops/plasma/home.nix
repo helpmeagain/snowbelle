@@ -93,6 +93,7 @@
             opacity = "opaque";
             screen = "all";
             widgets = [
+              kickoffWidget
               {
                 pager = {
                   general = {
@@ -111,7 +112,6 @@
               "org.kde.plasma.bluetooth"
               "org.kde.plasma.volume"
               { battery.showPercentage = true; }
-              kickoffWidget
             ];
           }
 

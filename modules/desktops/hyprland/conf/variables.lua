@@ -1,6 +1,6 @@
 -- Programs
 terminal    = "ghostty"
-fileManager = "thunar"
+fileManager = "nemo"
 
 -- Binds
 MainMod = "SUPER"

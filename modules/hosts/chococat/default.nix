@@ -1,7 +1,7 @@
 {
   # A máquina inteira num arquivo: o registro dela...
   hosts.chococat = {
-    desktop = "plasma";
+    desktop = "hyprland";
     aspects = [
       "games"
     ];
@@ -45,7 +45,6 @@
         };
 
         initrd = {
-          systemd.enable = true;
           luks.devices."luks-bed24996-8ea5-4647-8644-feff91fdfa19".allowDiscards = true;
         };
 
@@ -67,25 +66,41 @@
       fileSystems."/mnt/HDD1" = {
         device = "/dev/mapper/HDD1";
         fsType = "ext4";
-        options = [ "nofail" ];
+        options = [
+          "nofail"
+          "x-gvfs-show"
+          "x-gvfs-name=HDD1"
+        ];
       };
 
       fileSystems."/mnt/HDD2" = {
         device = "/dev/mapper/HDD2";
         fsType = "ext4";
-        options = [ "nofail" ];
+        options = [
+          "nofail"
+          "x-gvfs-show"
+          "x-gvfs-name=HDD2"
+        ];
       };
 
       fileSystems."/mnt/HDD3" = {
         device = "/dev/mapper/HDD3";
         fsType = "ext4";
-        options = [ "nofail" ];
+        options = [
+          "nofail"
+          "x-gvfs-show"
+          "x-gvfs-name=HDD3"
+        ];
       };
 
       fileSystems."/mnt/SSD1" = {
         device = "/dev/mapper/SSD1";
         fsType = "ext4";
-        options = [ "nofail" ];
+        options = [
+          "nofail"
+          "x-gvfs-show"
+          "x-gvfs-name=SSD1"
+        ];
       };
 
       services.xserver.xkb = {

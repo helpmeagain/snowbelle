@@ -1,5 +1,5 @@
 {
-  flake.modules.homeManager.gnome =
+  flake.modules.homeManager.nemo =
     {
       config,
       lib,
@@ -7,6 +7,7 @@
       ...
     }:
     let
+      inherit (lib.hm.gvariant) mkUint64;
       isProprietaryVscode = config.dotfiles.vscode.package == "vscode";
       vscodeBin = if isProprietaryVscode then "code" else "codium";
       vscodeIcon = if isProprietaryVscode then "vscode" else "vscodium";
@@ -62,6 +63,42 @@
           Selection=none
           Dependencies=wl-copy;
         '';
+      };
+
+      dconf.settings = {
+        "org/nemo/preferences" = {
+          disable-menu-warning = true;
+          show-computer-icon-toolbar = false;
+          show-edit-icon-toolbar = false;
+          show-hidden-files = false;
+          show-open-in-terminal-toolbar = false;
+          show-previous-icon-toolbar = true;
+          show-search-icon-toolbar = false;
+          show-toggle-extra-pane-toolbar = false;
+          show-up-icon-toolbar = false;
+          show-image-thumbnails = "always";
+          thumbnail-limit = mkUint64 1073741824;
+          thumbnail-threads = 2;
+        };
+
+        "org/nemo/preferences/menu-config".selection-menu-open-in-terminal = true;
+
+        "org/nemo/window-state" = {
+          maximized = true;
+          side-pane-view = "places";
+          sidebar-bookmark-breakpoint = 5;
+          sidebar-width = 198;
+          start-with-menu-bar = false;
+          start-with-sidebar = true;
+          start-with-status-bar = false;
+        };
+
+        "org/cinnamon/desktop/applications/terminal" = {
+          exec = "${pkgs.ghostty}/bin/ghostty";
+          exec-arg = "--working-directory=%s";
+        };
+
+        "org/nemo/icon-view".default-zoom-level = "large";
       };
     };
 }

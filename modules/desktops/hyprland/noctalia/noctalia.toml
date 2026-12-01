@@ -20,6 +20,7 @@ visible = true
 
 [lockscreen]
 blurred_desktop = true
+transition = []
 
 [shell]
 corner_radius_scale = 0.65
@@ -27,10 +28,13 @@ polkit_agent = true
 
 [shell.launcher]
 categories = false
-pinned = [ "firefox", "thunar", "com.mitchellh.ghostty", "codium" ]
+pinned = [ "librewolf", "neno", "com.mitchellh.ghostty", "codium" ]
 
 [shell.screenshot]
 confirm_region = true
+
+[shell.panel]
+control_center_position = "top_left"
 
 [theme]
 source = "wallpaper"
