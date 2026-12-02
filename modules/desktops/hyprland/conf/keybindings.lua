@@ -27,6 +27,11 @@ hl.bind(MainMod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(MainMod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(MainMod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
+-- Groups
+hl.bind(MainMod .. " + G",     hl.dsp.group.toggle())
+hl.bind(MainMod .. " + left",  hl.dsp.group.prev())
+hl.bind(MainMod .. " + right", hl.dsp.group.next())
+
 -- Switch workspaces with MainMod + [0-9]
 for i = 1, 10 do
     local key = i % 10

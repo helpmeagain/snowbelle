@@ -7,7 +7,7 @@ end = [ "tray", "notifications", "network", "bluetooth", "volume", "battery" ]
 margin_ends = 0
 radius = 0
 shadow = false
-start = [ "workspaces" ]
+start = [ "control-center", "workspaces" ]
 
 [control_center]
 hidden_tabs = [ "media", "weather", "calendar", "notifications", "screen-time" ]
@@ -34,7 +34,7 @@ pinned = [ "librewolf", "neno", "com.mitchellh.ghostty", "codium" ]
 confirm_region = true
 
 [shell.panel]
-control_center_position = "top_left"
+open_near_click_control_center = true
 
 [theme]
 source = "wallpaper"

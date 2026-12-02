@@ -7,14 +7,7 @@ hl.monitor({
     output   = "",
     mode     = "preferred",
     position = "auto",
-    scale    = "auto",
-})
-
-hl.monitor({
-    output   = "eDP-1",
-    mode     = "preferred",
-    position = "auto",
-    scale    = 1.25,
+    scale    = "1.20",
 })
 
 -- Refer to https://wiki.hypr.land/Configuring/Basics/Variables/
@@ -112,6 +105,20 @@ hl.animation({ leaf = "zoomFactor",    enabled = true,  speed = 7,    bezier = "
 --     border_size = 0,
 --     rounding    = 0,
 -- })
+
+-- LibreWolf Picture-in-Picture
+hl.window_rule({
+    name  = "librewolf-pip",
+    match = { class = "^(librewolf)$", title = "^(Picture-in-Picture)$" },
+
+    float             = true,
+    pin               = true,   -- visível em todos os workspaces
+    keep_aspect_ratio = true,
+    size              = "480 270",
+    move              = "monitor_w-window_w-20 monitor_h-window_h-20",
+    opacity           = "1.0 override 1.0 override",
+    no_initial_focus  = true,
+})
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
 hl.config({

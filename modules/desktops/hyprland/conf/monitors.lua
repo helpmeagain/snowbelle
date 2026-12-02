@@ -1,3 +1,7 @@
+-- Monitors
+-- See https://wiki.hypr.land/Configuring/Basics/Monitors/
+-- Regra geral: monitores externos ficam no `auto` do Hyprland.
+
 -- Monitor principal: escala 120%
 hl.monitor({
     output   = "HDMI-A-1",

@@ -1,7 +1,7 @@
 {
   # A máquina inteira num arquivo: o registro dela...
   hosts.thinkpad = {
-    desktop = "plasma";
+    desktop = "hyprland";
     aspects = [
       "cybersec"
     ];
@@ -43,7 +43,6 @@
           };
         };
 
-        initrd.systemd.enable = true;
         initrd.kernelModules = [ "i915" ];
 
         plymouth.enable = true;
@@ -62,7 +61,7 @@
       hardware.bluetooth.enable = true;
       virtualisation = {
         docker.enable = true;
-        vmware.host.enable = true;
+        # vmware.host.enable = true;
       };
 
       environment.systemPackages = [
