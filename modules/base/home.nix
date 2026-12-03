@@ -7,7 +7,6 @@
       ...
     }:
     {
-      # Para tirar um pacote do conjunto padrão num host: declare em`flake.modules.homeManager."host/<nome>"`, no arquivo do host.
       options.dotfiles.excludePackages = lib.mkOption {
         type = lib.types.listOf lib.types.package;
         default = [ ];
@@ -24,26 +23,8 @@
         home.username = "help";
         home.homeDirectory = "/home/help";
 
-        # This value determines the Home Manager release that your configuration is
-        # compatible with. This helps avoid breakage when a new Home Manager release
-        # introduces backwards incompatible changes.
-        #
-        # You should not change this value, even if you update Home Manager. If you do
-        # want to update the value, then make sure to first check the Home Manager
-        # release notes.
-        home.stateVersion = "26.05"; # Please read the comment before changing.
-
         home.packages = lib.subtractLists config.dotfiles.excludePackages config.dotfiles.packages;
-        dotfiles.packages =
-          (with pkgs; [
-            # Utils
-            fastfetch
-            wl-clipboard
-            yt-dlp
-            qbittorrent
-          ])
-          ++ (with pkgs.unstable; [
-          ]);
+        dotfiles.packages = (with pkgs; [ python314 ]) ++ (with pkgs.unstable; [ ]);
 
         home.file = {
           # # Building this configuration will create a copy of 'dotfiles/screenrc' in
@@ -80,10 +61,17 @@
           TERM = "xterm-256color";
         };
 
-        programs.claude-code.enable = true;
-
         # Let Home Manager install and manage itself.
         programs.home-manager.enable = true;
+
+        # This value determines the Home Manager release that your configuration is
+        # compatible with. This helps avoid breakage when a new Home Manager release
+        # introduces backwards incompatible changes.
+        #
+        # You should not change this value, even if you update Home Manager. If you do
+        # want to update the value, then make sure to first check the Home Manager
+        # release notes.
+        home.stateVersion = "26.05"; # Please read the comment before changing.
       };
     };
 }

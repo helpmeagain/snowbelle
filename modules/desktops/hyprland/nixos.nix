@@ -24,11 +24,12 @@
 
       services.displayManager.noctalia-greeter = {
         enable = true;
+        passwordlessSyncUsers = [ "help" ];
         settings = {
           cursor.size = 24;
           keyboard.layout = "br";
           appearance.hide_logo = true;
-          appearance.scheme = "Tokyo-Night";
+          #appearance.scheme = "Tokyo-Night";
         };
         cursorTheme = {
           package = pkgs.bibata-cursors;

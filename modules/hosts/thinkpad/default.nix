@@ -1,5 +1,4 @@
 {
-  # A máquina inteira num arquivo: o registro dela...
   hosts.thinkpad = {
     desktop = "hyprland";
     aspects = [
@@ -7,7 +6,6 @@
     ];
   };
 
-  # ...e o que ela tem de sistema.
   flake.modules.nixos."host/thinkpad" =
     { pkgs, ... }:
 
@@ -59,15 +57,6 @@
       };
 
       hardware.bluetooth.enable = true;
-      virtualisation = {
-        docker.enable = true;
-        # vmware.host.enable = true;
-      };
-
-      environment.systemPackages = [
-        pkgs.distrobox
-
-      ];
 
       fileSystems."/mnt/shared" = {
         device = "/dev/disk/by-uuid/FEFF-C7E9";
@@ -90,11 +79,6 @@
           vulkan-loader
           vulkan-tools
         ];
-      };
-
-      services.ollama = {
-        enable = true;
-        package = pkgs.ollama-vulkan;
       };
 
       # This option defines the first version of NixOS you have installed on this particular machine,
@@ -120,8 +104,11 @@
   flake.modules.homeManager."host/thinkpad" =
     { pkgs, ... }:
     {
+      home.packages = with pkgs; [ ];
       dotfiles.excludePackages = with pkgs; [
         qbittorrent
       ];
+      # programs.tmux.enable = true;
+      # programs.starship.enable = false;
     };
 }

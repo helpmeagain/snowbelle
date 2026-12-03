@@ -26,6 +26,9 @@ transition = []
 corner_radius_scale = 0.65
 polkit_agent = true
 
+[shell.greeter_sync]
+auto_sync = true
+
 [shell.launcher]
 categories = false
 pinned = [ "librewolf", "neno", "com.mitchellh.ghostty", "codium" ]

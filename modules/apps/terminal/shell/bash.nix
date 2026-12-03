@@ -12,7 +12,7 @@
         enable = lib.mkDefault true;
 
         shellAliases = {
-          nix-gc = "sudo nix-collect-garbage -d";
+          nix-gc = "nix-collect-garbage -d && sudo nix-collect-garbage -d";
           nix-switch = "sudo nixos-rebuild switch --flake $HOME/Projetos/Repositórios/snowbelle";
           hm-switch = "home-manager switch --flake $HOME/Projetos/Repositórios/snowbelle";
           fl-update = "nix flake update --flake $HOME/Projetos/Repositórios/snowbelle";
