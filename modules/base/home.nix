@@ -1,3 +1,4 @@
+{ inputs, ... }:
 {
   flake.modules.homeManager.base =
     {
@@ -7,6 +8,7 @@
       ...
     }:
     {
+      imports = [ inputs.nix-index-database.homeModules.nix-index ];
       options.dotfiles.excludePackages = lib.mkOption {
         type = lib.types.listOf lib.types.package;
         default = [ ];
@@ -63,6 +65,7 @@
 
         # Let Home Manager install and manage itself.
         programs.home-manager.enable = true;
+        programs.nix-index-database.comma.enable = true;
 
         # This value determines the Home Manager release that your configuration is
         # compatible with. This helps avoid breakage when a new Home Manager release
