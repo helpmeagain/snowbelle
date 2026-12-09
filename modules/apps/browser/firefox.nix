@@ -24,14 +24,8 @@
           PasswordManagerEnabled = false;
           TranslateEnabled = false;
 
-          "DNSOverHTTPS" = {
-            "Enabled" = true;
-            "ProviderURL" = "https://dns.quad9.net/dns-query";
-            "Locked" = true;
-            "Fallback" = false;
-          };
-
           SearchEngines = {
+            Default = "DuckDuckGo";
             Add = [
               {
                 Alias = "@np";
@@ -67,75 +61,131 @@
               }
             ];
           };
+
           ExtensionSettings = {
-            # Bloqueia instalação de qualquer extensão não listada abaixo
+            # Bloqueia extensões não autorizadas.
             "*" = {
               installation_mode = "blocked";
             };
+
             # uBlock Origin
             "uBlock0@raymondhill.net" = {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
-              installation_mode = "normal_installed";
+              installation_mode = "force_installed";
               private_browsing = true;
             };
+
             # KeePassXC-Browser
             "keepassxc-browser@keepassxc.org" = {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/keepassxc-browser/latest.xpi";
-              installation_mode = "normal_installed";
+              installation_mode = "force_installed";
             };
+
             # Plasma Browser Integration
             "plasma-browser-integration@kde.org" = {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/plasma-integration/latest.xpi";
-              installation_mode = "normal_installed";
+              installation_mode = "force_installed";
               private_browsing = true;
             };
+
             # Bitwarden Password Manager
             "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi";
-              installation_mode = "normal_installed";
+              installation_mode = "force_installed";
             };
+
             # Video DownloadHelper
             "{b9db16a4-6edc-47ec-a1f4-b86292ed211d}" = {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/video-downloadhelper/latest.xpi";
-              installation_mode = "normal_installed";
+              installation_mode = "force_installed";
               private_browsing = true;
             };
+
             # Firefox Multi-Account Containers
             "@testpilot-containers" = {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/multi-account-containers/latest.xpi";
-              installation_mode = "normal_installed";
+              installation_mode = "force_installed";
               private_browsing = true;
             };
+
             # Dicionário Português (Brasil)
             "pt-BR@dictionaries.addons.mozilla.org" = {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/corretor/latest.xpi";
-              installation_mode = "normal_installed";
+              installation_mode = "force_installed";
               private_browsing = true;
             };
+
             # Tema Abstract Bold
             "abstract-bold-colorway@mozilla.org" = {
               install_url = "https://addons.mozilla.org/firefox/downloads/latest/abstract-bold_/latest.xpi";
-              installation_mode = "normal_installed";
+              installation_mode = "force_installed";
             };
           };
+
         };
 
         profiles.default = {
           id = 0;
           isDefault = true;
 
-          search = {
+          bookmarks = {
             force = true;
-            default = "ddg";
+
+            settings = [
+              {
+                name = "Barra de favoritos";
+                toolbar = true;
+                bookmarks = [
+                  {
+                    name = "Google";
+                    bookmarks = [
+                      {
+                        name = "Google";
+                        url = "https://google.com/";
+                      }
+                      {
+                        name = "Gmail";
+                        url = "https://mail.google.com/";
+                      }
+                      {
+                        name = "Youtube";
+                        url = "https://youtube.com/";
+                      }
+                      {
+                        name = "Drive";
+                        url = "https://drive.google.com/drive/my-drive";
+                      }
+                    ];
+                  }
+                  {
+                    name = "Outros";
+                    bookmarks = [
+                      {
+                        name = "WhatsApp";
+                        url = "https://web.whatsapp.com/";
+                      }
+                    ];
+                  }
+                ];
+              }
+            ];
           };
 
           settings = {
+
+            "privacy.clearOnShutdown.history" = true;
+            "privacy.clearOnShutdown.cookies" = false;
+            "privacy.clearOnShutdown.sessions" = false;
+            "network.cookie.lifetimePolicy" = 0;
+            # Tema
             "extensions.activeThemeID" = "abstract-bold-colorway@mozilla.org";
 
+            # Abas verticais
             "sidebar.revamp" = verticalTabs;
             "sidebar.verticalTabs" = verticalTabs;
             "sidebar.main.tools" = "";
 
+            # Desabilita recursos de IA
             "browser.ai.control.default" = "blocked";
             "browser.ai.control.translations" = "blocked";
             "browser.ai.control.pdfjsAltText" = "blocked";
@@ -145,21 +195,30 @@
             "browser.ai.control.smartWindow" = "blocked";
             "extensions.ml.enabled" = false;
 
+            # Tradução
+            "browser.translations.automaticallyPopup" = false;
+            "browser.translations.neverTranslateLanguages" = "en"; # nunca oferece traduzir inglês
+
+            # Inicialização
             "browser.newtabpage.enabled" = false;
             "browser.startup.page" = 1;
             "browser.startup.homepage" = "about:newtab";
 
+            # Idioma
             "spellchecker.dictionary" = "en-US,pt-BR";
             "browser.search.region" = "br";
             "browser.search.isUS" = false;
             "distribution.searchplugins.defaultLocale" = "pt-BR";
             "general.useragent.locale" = "pt-BR";
 
-            # Barra de favoritos sempre visível.
-            "browser.toolbars.bookmarks.visibility" = "always";
+            # Barra de favoritos
+            "browser.toolbars.bookmarks.visibility" = "newtab";
+
+            # Personalização da interface
             "browser.uiCustomization.state" = builtins.toJSON {
               placements = {
                 "widget-overflow-fixed-list" = [ ];
+
                 "unified-extensions-area" = [
                   "_testpilot-containers-browser-action"
                   "ublock0_raymondhill_net-browser-action"
@@ -169,6 +228,7 @@
                   "keepassxc-browser_keepassxc_org-browser-action"
                   "_446900e4-71c2-419f-a6a7-df9c091e268b_-browser-action"
                 ];
+
                 "nav-bar" = lib.optional verticalTabs "sidebar-button" ++ [
                   "back-button"
                   "forward-button"
@@ -179,14 +239,19 @@
                   "downloads-button"
                   "unified-extensions-button"
                 ];
+
                 "toolbar-menubar" = [ "menubar-items" ];
+
                 "TabsToolbar" = lib.optionals (!verticalTabs) [
                   "tabbrowser-tabs"
                   "new-tab-button"
                 ];
+
                 "vertical-tabs" = lib.optionals verticalTabs [ "tabbrowser-tabs" ];
+
                 "PersonalToolbar" = [ "personal-bookmarks" ];
               };
+
               seen = [
                 "reset-pbm-toolbar-button"
                 "developer-button"
@@ -199,6 +264,7 @@
                 "ublock0_raymondhill_net-browser-action"
                 "keepassxc-browser_keepassxc_org-browser-action"
               ];
+
               dirtyAreaCache = [
                 "nav-bar"
                 "vertical-tabs"
@@ -207,6 +273,7 @@
                 "toolbar-menubar"
                 "TabsToolbar"
               ];
+
               currentVersion = 25;
               newElementCount = 5;
             };
@@ -223,6 +290,7 @@
             modifiers = "control,shift";
             key = "X";
           };
+
           key_switchTextDirection = { };
         };
       };

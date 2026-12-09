@@ -344,6 +344,26 @@
             sigma = 30;
           };
 
+          "org/gnome/shell/extensions/blur-my-shell/popup" = {
+            blur = true;
+            blur-behind-dialogs = true;
+            blur-calendar = true;
+            blur-candidates = true;
+            blur-menus = true;
+            blur-osds = true;
+            blur-quick-settings = true;
+            blur-resize-popups = true;
+            blur-submenus = true;
+            blur-switchers = true;
+            override-background = true;
+            pipeline = "pipeline_default";
+            pipeline-auto-mode = true;
+            pipeline-dark = "pipeline_default";
+            pipeline-light = "pipeline_default_light";
+            preserve-shell-theme = true;
+            screenshot-corner-radius = 36;
+          };
+
           "org/gnome/shell/extensions/caffeine" = {
             cli-toggle = false;
             countdown-timer = 0;
